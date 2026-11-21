@@ -18,6 +18,10 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-11-21 — MobilityMCP 0.16.10
+
+- description changed: `disruptions`
+
 ## 2026-11-21 — MobilityMCP 0.16.9
 
 - arguments changed: `connections`, `show_connections`, `show_connections_slim`
