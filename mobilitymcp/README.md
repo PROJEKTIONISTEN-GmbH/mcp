@@ -41,12 +41,12 @@ where the data ends invents the rest.
   source covers the place — every answer says in its own `coverage` field (with
   `coverage_regions`) what it can speak for, and your agent should pass that on
   rather than read silence as "no disruptions".
-* **Tour suggestions only where a region's places are held.** `suggest_tour`
-  proposes tours through the places of a region — for now three in Lower Saxony:
-  the centre of Hannover, Goslar with Hahnenklee, and the Wangerland. A start
-  elsewhere is answered `no_region`. Each place names the records it comes from,
-  with licence and holder; descriptions, opening hours and prices are not part of
-  the answer.
+* **Tour suggestions anywhere in Germany — not in Austria or Switzerland.**
+  `suggest_tour` proposes tours through the places around a start, from
+  OpenStreetMap and the DZT's knowledge graph, in Lower Saxony also from the
+  Niedersachsen-Hub. A start abroad is answered `no_region`. Each place names the
+  records it comes from, with licence and holder; descriptions, opening hours and
+  prices are not part of the answer.
 * **Nothing but mobility.** Weather, tides and tourism content are not here;
   that is [TourismMCP](../tourismmcp/README.md).
 * **No writing.** Every tool queries a timetable and changes nothing.
