@@ -2,7 +2,7 @@
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 13 tools.
+Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 14 tools.
 
 Every description below is the one the server sends; it is what your agent reads before it picks a tool. The tool descriptions are German, because the data they answer with is.
 
@@ -182,6 +182,29 @@ Linienverlauf: die Halte-Folge einer ÖPNV-LINIE und ihre gezeichnete Strecke f�
 | `limit` | no | integer | Maximum number of lines, at least 1. Default 8, values above 15 are served as 15. Ignored beside `id`, which is one line. |
 | `query` | no | string | Line name or number, as written on the vehicle or in the timetable (`"Heide-Shuttle"`, `"HS 2"`, `"U3"`). Matched against the beginning of both, without case and without separators. |
 | `render_payload` | no | boolean | `true` appends the whole answer again, addressed to the user rather than to the model: the halts with their coordinates, and every course's line at the resolution it was drawn at rather than the simplified `pathOnMap` the text carries. For an application that needs the exact line; a client that draws the answer's own `pathOnMap` leaves this off. |
+
+## Touren vorschlagen — `suggest_tour`
+
+*read-only · not destructive · answers from live outside data*
+
+Tourenvorschlag: bis zu drei verschiedene Touren durch die Orte einer Region — Sehenswürdigkeiten in einer Reihenfolge, mit Zeiten — vom Start in einem Zeitrahmen, auf Wunsch gleich verbunden: „was kann ich in vier Stunden in Goslar ansehen?". Schlägt die Orte vor; stehen sie schon fest, ist es eine Tagesroute. **Pflicht**: `start` — `id`/`type`/`name` aus der Ortsauflösung, `lat`/`lon` oder `place` aus einer früheren Antwort; `budget_minutes` (1–1440). **Optional**: `end` (ohne: Rundtour); `departure` (aus `link_datetime`); `distance_budget_m`; `preferences` (`nature`, `family`, `entertainment`, `culture`, `water`, `heritage`); `held`/`excluded` — Orte, die jede Tour besuchen muss / nicht darf; `alternatives` (1–3); `connect` — `only` oder `prefer` mit `walk`, `bike`, `transit`, `bus`, `tram`, `rail` …; `render_payload`, `format`. **Ändern** ohne Neuanfang: die Argumente aus `ask_again` der Antwort, dazu `change` (`hold`, `exclude` oder `resuggest`) und `suggestion` — die Tour aus `tours`, wie sie kam. **Die Antwort**: je Tour `places` (Ort, Rolle, Zeiten, Fußweg) mit `sources` (Quelle, Lizenz, Halter, Link), `sections`, `totals`; mit `connect` je Abschnitt pünktlich, spät oder nicht verbunden, und die Verbindungen. **Anleitung**: `get_usage_guide` mit `tool='suggest_tour'`. **Anti-Fab**: Orte, Zeiten, Wege und Quellen nur aus dieser Antwort, jede Zeit aus `link_datetime`; nenne zu jedem Ort Quelle und Lizenz, und sag jeden Abschnitt, der spät oder nicht verbunden ist.
+
+| Argument | Required | Type | Description |
+|---|---|---|---|
+| `alternatives` | no | integer | Wie viele verschiedene Touren, 1 bis 3 (Vorgabe 3); ohne Wirkung neben `change`. |
+| `budget_minutes` | yes | integer | Wie lange eine Tour dauern darf, vom Start bis zur Ankunft am Ziel, Minuten (1–1440). |
+| `change` | no |  | Eine Änderung an `suggestion`, genau eine von `hold`, `exclude`, `resuggest`. |
+| `connect` | no |  | Jede Tour zusätzlich verbinden, mit diesen Wünschen für jeden Abschnitt: `only` oder `prefer` (`walk`, `bike`, `transit`, `bus`, `tram`, `rail` …); `{}` verbindet, wie es geht. |
+| `departure` | no | string | Aufbruch am Start, ISO 8601 aus `link_datetime` (ohne Versatz: Berlin); ohne: jetzt. Bei einer Änderung die `departure` aus `ask_again`. |
+| `distance_budget_m` | no | integer | Wie weit eine Tour gehen darf, Meter; ohne: 10 000 unter drei Stunden, sonst 15 000. |
+| `end` | no |  | Wo sie enden, wie `start`; ohne `end` eine Rundtour zurück zum Start. |
+| `excluded` | no | array | Orte, die keine Tour besuchen darf, je `place` aus einer früheren Antwort. |
+| `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
+| `held` | no | array | Orte, die jede Tour besuchen muss, je `place` aus einer früheren Antwort. |
+| `preferences` | no | array | Bevorzugte Kategorien: `nature`, `family`, `entertainment`, `culture`, `water`, `heritage`. |
+| `render_payload` | no | boolean | `true` hängt die ganze Antwort der Auskunft an, an den Nutzer adressiert statt an das Modell: jeder Ort mit allen Datensätzen, und verbunden jede Verbindung mit ihrem Weg auf der Karte. |
+| `start` | yes |  | Wo die Touren beginnen: ein Halt, POI oder eine Adresse aus der Ortsauflösung (`id`, `type`, `name`), eine Koordinate (`lat`, `lon`, `name`) oder ein Ort einer früheren Antwort (`place`). |
+| `suggestion` | no |  | Die Tour, die `change` ändert: ein Eintrag von `tours` der Antwort, wie er kam. |
 
 ## Zeitangabe auflösen — `link_datetime`
 

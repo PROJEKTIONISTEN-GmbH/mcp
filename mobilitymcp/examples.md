@@ -34,6 +34,19 @@ the answer: it covers Lower Saxony, Bremen and Hamburg, and it says so in its
 own `coverage` field — outside that area an empty answer means *no data*, not
 *no disruptions*.
 
+## A few hours in a town
+
+> Ich habe vier Stunden in Goslar, ab dem Bahnhof — was kann ich mir ansehen? Die Kaiserpfalz will ich auf jeden Fall sehen.
+
+`resolve_location` for the station, `link_datetime` for the start, then
+`suggest_tour` with the four hours: up to three tours, each its places in order
+with the time at each and the walk between them, and every place with its
+source, licence and holder. To keep the Kaiserpfalz in a tour, or to leave a
+place out, the agent sends that tour back with `hold` or `exclude` and the
+arguments the answer handed it (`ask_again`) — only the section around the place
+changes. Asked with `connect`, each section also says whether bus and train keep
+its time.
+
 ## Where a line runs
 
 > Welche Heide-Shuttle-Linien gibt es, und wo fahren sie entlang?
