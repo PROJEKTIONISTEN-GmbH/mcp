@@ -110,6 +110,9 @@ carries sourced data repeats these notices machine-readably in its
 | BKG (Bundesamt für Kartographie und Geodäsie), Verwaltungsgebiete 1:25 000 (VG25) — the official areas of Germany a place is named by | CC-BY-4.0 (<https://creativecommons.org/licenses/by/4.0/>) | `© BKG (2026) CC BY 4.0, Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg25.pdf (Daten verändert)` |
 | BKG (Bundesamt für Kartographie und Geodäsie), Verwaltungsgebiete 1:250 000 mit Einwohnerzahlen (VG250-EW) — the population of those areas | DL-DE/BY-2.0 (<https://www.govdata.de/dl-de/by-2-0>) | `© BKG (2026) dl-de/by-2-0, Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf (Daten verändert)` |
 | DELFI e.V. — nationwide timetable and real-time data | CC-BY-4.0 (<https://www.opendata-oepnv.de/>) | `CC BY 4.0 © DELFI e.V.` |
+| LGLN (Landesamt für Geoinformation und Landesvermessung Niedersachsen) — DOM1, DGM1 and DOP20, the layers the shade of a street in Lower Saxony is reckoned from | CC-BY-4.0 (<https://creativecommons.org/licenses/by/4.0/>) | `© GeoBasis-DE/LGLN 2026, Daten geändert` beside a way that says its shade (see below) |
+| Landesamt GeoInformation Bremen — DOM1, DGM1 and DOP-CIR, the layers of the shade in Bremen | CC-BY-4.0 (<https://creativecommons.org/licenses/by/4.0/>) | `© Landesamt GeoInformation Bremen 2026, CC BY 4.0 (Daten verändert)` beside a way that says its shade (see below) |
+| Meta and the World Resources Institute — High Resolution Canopy Height Maps, the tree crowns of the layers of the shade in Bremen | CC-BY-4.0 (<https://creativecommons.org/licenses/by/4.0/>) | `© Meta, World Resources Institute (Tolan et al. 2024), CC BY 4.0` beside a way that says its shade (see below) |
 | Mobilitätsverbünde Österreich OG — the timetables of the Austrian transport associations | Datenlizenz Mobilitätsverbünde Österreich (<https://data.mobilitaetsverbuende.at/de/data-sets>) | `Datenquelle: Mobilitätsverbünde Österreich OG` |
 | opentransportdata.swiss — the Swiss timetable | Nutzungsbedingungen opentransportdata.swiss (<https://opentransportdata.swiss/de/terms-of-use/>) | `Datenquelle: opentransportdata.swiss` |
 | STA – Südtiroler Transportstrukturen AG — the timetable of South Tyrol, published by the Open Data Hub | CC0-1.0 (<https://gtfs.api.opendatahub.com/v1/dataset/sta-time-tables>) | `Datenquelle: STA – Südtiroler Transportstrukturen AG (Open Data Hub)` |
@@ -142,6 +145,12 @@ the date of the data beside the notice. A ride of theirs carries that date in
 `dataSourceDate` (`YYYY-MM-DD`) beside its `dataSource`, and the answer's
 `attribution` — like the note in a map image — names the source with it:
 `<notice> – YYYY-MM-DD`.
+
+The rows that say *beside a way that says its shade* are the layers the shadier
+(or the sunny) way is reckoned from, with the outlines of OpenStreetMap's
+buildings. An answer names them in `attribution` where one of its walks or rides
+by bicycle says how it lies to the sun, and only those the data of the answer
+was read from: Bremen's beside a way in Bremen, not beside a walk in Hannover.
 
 ## Support
 
