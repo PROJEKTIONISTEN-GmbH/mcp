@@ -152,6 +152,11 @@ buildings. An answer names them in `attribution` where one of its walks or rides
 by bicycle says how it lies to the sun, and only those the data of the answer
 was read from: Bremen's beside a way in Bremen, not beside a walk in Hannover.
 
+CC BY 4.0 asks for the address of the licence beside the notice. The answer
+writes it in brackets after the licence, and adds the licence to a notice that
+does not name it. The LGLN's reads
+`© GeoBasis-DE/LGLN 2026, Daten geändert, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)`.
+
 ## Support
 
 <support@projektionisten.de>
