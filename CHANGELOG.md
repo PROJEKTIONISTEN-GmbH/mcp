@@ -18,6 +18,10 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-12-04 — MobilityMCP 0.18.6
+
+- description changed: `departures`
+
 ## 2026-12-03 — MobilityMCP 0.18.5
 
 - description changed: `connections`
