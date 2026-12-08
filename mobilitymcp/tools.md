@@ -2,7 +2,7 @@
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 14 tools.
+Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 15 tools.
 
 Every description below is the one the server sends; it is what your agent reads before it picks a tool. The tool descriptions are German, because the data they answer with is.
 
@@ -109,6 +109,8 @@ Plant ÖPNV-Verbindungen von A nach B in Deutschland und ringsum (Österreich, S
 | `origin_lat` | no | number | Origin latitude, WGS-84 decimal degrees — the fallback when no id is at hand, and the one retry worth making when a resolved id is refused. |
 | `origin_lon` | no | number | Origin longitude. Goes with `origin_lat`. |
 | `origin_type` | no | string | What `origin_id` is: `"stop"` (default), `"address"` or `"poi"`. The backend resolves an address or a POI to its real name from the id. |
+| `park_and_ride_charging` | no | boolean | `true`: das eigene Auto parkt nur an einem P+R-Platz mit Ladesäule in 150 m, an jedem Ende, an dem es fährt (`mobility_profile` `park_and_ride`, `car:own` in `access_modes`/`egress_modes`); die Fahrt dorthin nennt die Säulen in `charging`. Ohne eigenes Auto: `not_considered`. |
+| `park_and_ride_charging_min_power_kw` | no | number | Mindestleistung eines Steckers der Ladesäule am P+R-Platz in kW, ab 0; verlangt die Säule auch ohne `park_and_ride_charging`. |
 | `prefer_flat` | no | boolean | `true` plant die hügel-ärmste statt der sonst gewählten Rad-Route: die Suche gewichtet die Steigung und nimmt dafür Umwege in Kauf, nur auf Rad-Abschnitten. Keine Zusage — ohne flachere Alternative kommt dieselbe Route; die Höhenmeter der Antwort sagen es. Wann setzen: die Anleitung. |
 | `render_payload` | no | boolean | `true` appends the same journeys again as raw JSON, addressed to the user rather than to the model — the map geometry an application draws from. A chat client leaves this off: it is the whole answer twice. |
 | `shade` | no | string | Schattigerer Weg: `prefer` wiegt auf Fußwegen an den Enden und Wegen allein einen Meter in der Sonne schwerer, an warmen Tagen mit direkter Sonne; `avoid` den sonnigen Weg an kalten Tagen, einen Meter im Schatten schwerer, bei direkter Sonne; `off` (Vorgabe) keins. Der Weg nennt es in `shade`. |
@@ -187,7 +189,7 @@ Linienverlauf: die Halte-Folge einer ÖPNV-LINIE und ihre gezeichnete Strecke f�
 
 *read-only · not destructive · answers from live outside data*
 
-Tourenvorschlag überall in Deutschland, nicht in Österreich und der Schweiz: bis zu drei Touren durch die Sehenswürdigkeiten um den Start in einem Zeitrahmen, auf Wunsch verbunden: „was kann ich in vier Stunden in Goslar ansehen?". Schlägt die Orte vor; stehen sie schon fest, ist es eine Tagesroute. **Pflicht**: `start` — `id`/`type`/`name` aus der Ortsauflösung, `lat`/`lon` oder `place` aus einer früheren Antwort; `budget_minutes` (1–1440) oder `days`. **Optional**: `end` (ohne: Rundtour); `departure` (aus `link_datetime`); `distance_budget_m`; `preferences` (`nature`, `family`, `entertainment`, `culture`, `water`, `heritage`); `held`/`excluded` — Orte, die jede Tour besuchen muss / nicht darf; `alternatives` (1–3); `connect` — `only` oder `prefer` mit `walk`, `bike`, `transit`, `bus`, `tram`, `rail` …; `render_payload`, `format`. **Mehrere Tage** mit Übernachtung: `days` (2–7) statt `departure`/`budget_minutes`/`distance_budget_m`, je Tag `departure`, `budget_minutes`, `distance_budget_m` und `stay` — die Unterkunft des Abends wie `start` oder `"suggest"` (nur mit Bett); in eine andere Gegend mit Bus und Bahn nur über eine genannte Unterkunft. **Ändern** ohne Neuanfang: die Argumente aus `ask_again` der Antwort, dazu `change` (`hold`, `exclude`, `resuggest`; über Tage auch `hold_on`, `resuggest_stay`) und `suggestion` — die Tour aus `tours`, wie sie kam, jeder `transfer` (Kurzform der Fahrt) unverändert. **Die Antwort**: je Tour `places` (Ort, Rolle, Zeiten, Fußweg) mit `sources` (Quelle, Lizenz, Halter, Link), `sections`, `totals`; über Tage je Tag in `days` Gegend, Fahrt (`journey`), Orte und Unterkunft; mit `connect` je Abschnitt pünktlich, spät oder nicht verbunden, und die Verbindungen. **Anleitung**: `get_usage_guide` mit `tool='suggest_tour'`. **Anti-Fab**: Orte, Zeiten, Wege und Quellen nur aus dieser Antwort, jede Zeit aus `link_datetime`; nenne zu jedem Ort Quelle und Lizenz, und sag jeden Abschnitt, der spät oder nicht verbunden ist.
+Tourenvorschlag überall in Deutschland, nicht in Österreich und der Schweiz: bis zu drei Touren durch die Sehenswürdigkeiten um den Start in einem Zeitrahmen, auf Wunsch verbunden: „was kann ich in vier Stunden in Goslar ansehen?". Schlägt die Orte vor; stehen sie schon fest, ist es eine Tagesroute. **Pflicht**: `start` — `id`/`type`/`name` aus der Ortsauflösung, `lat`/`lon` oder `place` aus einer früheren Antwort; `budget_minutes` (1–1440) oder `days`. **Optional**: `end` (ohne: Rundtour); `departure` (aus `link_datetime`); `distance_budget_m`; `preferences` (`nature`, `family`, `entertainment`, `culture`, `water`, `heritage`; `electric_car`: nur Unterkünfte mit Ladesäule in 300 m); `held`/`excluded` — Orte, die jede Tour besuchen muss / nicht darf; `alternatives` (1–3); `connect` — `only` oder `prefer` mit `walk`, `bike`, `transit`, `bus`, `tram`, `rail` …; `render_payload`, `format`. **Mehrere Tage** mit Übernachtung: `days` (2–7) statt `departure`/`budget_minutes`/`distance_budget_m`, je Tag `departure`, `budget_minutes`, `distance_budget_m` und `stay` — die Unterkunft des Abends wie `start` oder `"suggest"` (nur mit Bett); in eine andere Gegend mit Bus und Bahn nur über eine genannte Unterkunft. **Ändern** ohne Neuanfang: die Argumente aus `ask_again` der Antwort, dazu `change` (`hold`, `exclude`, `resuggest`; über Tage auch `hold_on`, `resuggest_stay`) und `suggestion` — die Tour aus `tours`, wie sie kam, jeder `transfer` (Kurzform der Fahrt) unverändert. **Die Antwort**: je Tour `places` (Ort, Rolle, Zeiten, Fußweg) mit `sources` (Quelle, Lizenz, Halter, Link), `sections`, `totals`; über Tage je Tag in `days` Gegend, Fahrt (`journey`), Orte und Unterkunft, mit `electric_car` ihre nächste Ladesäule (`charging`); mit `connect` je Abschnitt pünktlich, spät oder nicht verbunden, und die Verbindungen. **Anleitung**: `get_usage_guide` mit `tool='suggest_tour'`. **Anti-Fab**: Orte, Zeiten, Wege und Quellen nur aus dieser Antwort, jede Zeit aus `link_datetime`; nenne zu jedem Ort Quelle und Lizenz, und sag jeden Abschnitt, der spät oder nicht verbunden ist.
 
 | Argument | Required | Type | Description |
 |---|---|---|---|
@@ -202,10 +204,27 @@ Tourenvorschlag überall in Deutschland, nicht in Österreich und der Schweiz: b
 | `excluded` | no | array | Orte, die keine Tour besuchen darf, je `place` aus einer früheren Antwort. |
 | `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
 | `held` | no | array | Orte, die jede Tour besuchen muss, je `place` aus einer früheren Antwort. |
-| `preferences` | no | array | Bevorzugte Kategorien: `nature`, `family`, `entertainment`, `culture`, `water`, `heritage`. |
+| `preferences` | no | array | Bevorzugte Kategorien: `nature`, `family`, `entertainment`, `culture`, `water`, `heritage`; dazu `electric_car` für eine Reise mit dem E-Auto: nur Unterkünfte mit Ladesäule in 300 m, jede nennt ihre nächste. |
 | `render_payload` | no | boolean | `true` hängt die ganze Antwort der Auskunft an, an den Nutzer adressiert statt an das Modell: jeder Ort mit allen Datensätzen, und verbunden jede Verbindung mit ihrem Weg auf der Karte. |
 | `start` | yes |  | Wo die Touren beginnen: ein Halt, POI oder eine Adresse aus der Ortsauflösung (`id`, `type`, `name`), eine Koordinate (`lat`, `lon`, `name`) oder ein Ort einer früheren Antwort (`place`). |
 | `suggestion` | no |  | Die Tour, die `change` ändert: ein Eintrag von `tours` der Antwort, wie er kam, die `transfer` ihrer Tage (die Kurzform der Fahrt) unverändert. |
+
+## Ladesäulen finden — `find_charging_stations`
+
+*read-only · not destructive · answers from live outside data*
+
+Öffentliche Ladesäulen für Elektroautos aus dem Ladesäulenregister der Bundesnetzagentur um einen Punkt in Deutschland, nicht in Österreich und der Schweiz, die nächste zuerst — „wo kann ich in der Nähe laden?", „Schnelllader bei <ORT>". Liegt nur ein Name vor, kommt erst die Ortsauflösung; ihre Treffer der Art `chargingStation` sind schon Stationen. **Pflicht ist EINES**: `latitude` und `longitude` ODER `id` einer Station aus einer früheren Antwort. **Optional**: `radius_m` (Meter, Vorgabe 1000, höchstens 10 000), `limit` (Vorgabe 10), `min_power_kw` (Mindestleistung eines Steckers), `plugs` (`'ccs'`, `'type2Socket'` …, mehrere mit Komma), `format`. **Die Antwort**: je Station Name, Entfernung, Betreiber, Adresse, Ladepunkte, höchste Leistung, Stecker, Öffnungszeiten, wo das Register sie nennt, und `dataSource` — „Bundesnetzagentur.de (CC BY 4.0)", wo eine Station gezeigt wird, mitzunennen. **Anleitung**: `get_usage_guide` mit `tool='find_charging_stations'`. **Anti-Fab**: nur zurückgegebene Stationen und Werte nennen; ob ein Ladepunkt gerade frei ist, sagt das Register nicht, und eine leere Liste heißt: im Register keine.
+
+| Argument | Required | Type | Description |
+|---|---|---|---|
+| `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
+| `id` | no | string | Statt eines Punkts eine Station, unter der Kennung einer früheren Antwort (`"bnetza-ladesaeulen:1150864"`). |
+| `latitude` | no | number | Breite des Punkts (WGS 84), aus einer Ortsauflösung; mit `longitude` Pflicht, wo `id` fehlt. |
+| `limit` | no | integer | Höchstzahl Stationen, mindestens 1; Vorgabe 10, Werte über 50 werden als 50 bedient. |
+| `longitude` | no | number | Länge des Punkts (WGS 84). |
+| `min_power_kw` | no | number | Mindestleistung eines Steckers in kW: nur Stationen mit einem solchen Stecker. |
+| `plugs` | no | string | Stecker, mehrere mit Komma in EINEM String, einer genügt: `"type2Socket"`, `"type2Cable"`, `"ccs"`, `"chademo"`, `"mcs"`, `"teslaType2"`, `"type1Socket"`, `"schuko"`, `"cee3"`, `"cee5"`; eine Liste derselben Wörter wird als dieser String gelesen. |
+| `radius_m` | no | number | Umkreis in Metern, mehr als 0; Vorgabe 1000, höchstens 10 000. |
 
 ## Zeitangabe auflösen — `link_datetime`
 
@@ -273,6 +292,8 @@ Die ausführliche Anleitung zu den Werkzeugen dieses Katalogs: wofür ein Werkze
 | `origin_lat` | no | number | Origin latitude, WGS-84 decimal degrees — the fallback when no id is at hand, and the one retry worth making when a resolved id is refused. |
 | `origin_lon` | no | number | Origin longitude. Goes with `origin_lat`. |
 | `origin_type` | no | string | What `origin_id` is: `"stop"` (default), `"address"` or `"poi"`. The backend resolves an address or a POI to its real name from the id. |
+| `park_and_ride_charging` | no | boolean | `true`: das eigene Auto parkt nur an einem P+R-Platz mit Ladesäule in 150 m, an jedem Ende, an dem es fährt (`mobility_profile` `park_and_ride`, `car:own` in `access_modes`/`egress_modes`); die Fahrt dorthin nennt die Säulen in `charging`. Ohne eigenes Auto: `not_considered`. |
+| `park_and_ride_charging_min_power_kw` | no | number | Mindestleistung eines Steckers der Ladesäule am P+R-Platz in kW, ab 0; verlangt die Säule auch ohne `park_and_ride_charging`. |
 | `prefer_flat` | no | boolean | `true` plant die hügel-ärmste statt der sonst gewählten Rad-Route: die Suche gewichtet die Steigung und nimmt dafür Umwege in Kauf, nur auf Rad-Abschnitten. Keine Zusage — ohne flachere Alternative kommt dieselbe Route; die Höhenmeter der Antwort sagen es. Wann setzen: die Anleitung. |
 | `shade` | no | string | Schattigerer Weg: `prefer` wiegt auf Fußwegen an den Enden und Wegen allein einen Meter in der Sonne schwerer, an warmen Tagen mit direkter Sonne; `avoid` den sonnigen Weg an kalten Tagen, einen Meter im Schatten schwerer, bei direkter Sonne; `off` (Vorgabe) keins. Der Weg nennt es in `shade`. |
 | `stay_minutes` | no | integer | Aufenthalt am Ziel, 0–1440 Minuten: ein Leihfahrzeug mit fester Station fährt damit hin und zurück; ohne ihn keins. |
@@ -356,6 +377,8 @@ Die ausführliche Anleitung zu den Werkzeugen dieses Katalogs: wofür ein Werkze
 | `origin_lat` | no | number | Origin latitude, WGS-84 decimal degrees — the fallback when no id is at hand, and the one retry worth making when a resolved id is refused. |
 | `origin_lon` | no | number | Origin longitude. Goes with `origin_lat`. |
 | `origin_type` | no | string | What `origin_id` is: `"stop"` (default), `"address"` or `"poi"`. The backend resolves an address or a POI to its real name from the id. |
+| `park_and_ride_charging` | no | boolean | `true`: das eigene Auto parkt nur an einem P+R-Platz mit Ladesäule in 150 m, an jedem Ende, an dem es fährt (`mobility_profile` `park_and_ride`, `car:own` in `access_modes`/`egress_modes`); die Fahrt dorthin nennt die Säulen in `charging`. Ohne eigenes Auto: `not_considered`. |
+| `park_and_ride_charging_min_power_kw` | no | number | Mindestleistung eines Steckers der Ladesäule am P+R-Platz in kW, ab 0; verlangt die Säule auch ohne `park_and_ride_charging`. |
 | `prefer_flat` | no | boolean | `true` plant die hügel-ärmste statt der sonst gewählten Rad-Route: die Suche gewichtet die Steigung und nimmt dafür Umwege in Kauf, nur auf Rad-Abschnitten. Keine Zusage — ohne flachere Alternative kommt dieselbe Route; die Höhenmeter der Antwort sagen es. Wann setzen: die Anleitung. |
 | `shade` | no | string | Schattigerer Weg: `prefer` wiegt auf Fußwegen an den Enden und Wegen allein einen Meter in der Sonne schwerer, an warmen Tagen mit direkter Sonne; `avoid` den sonnigen Weg an kalten Tagen, einen Meter im Schatten schwerer, bei direkter Sonne; `off` (Vorgabe) keins. Der Weg nennt es in `shade`. |
 | `stay_minutes` | no | integer | Aufenthalt am Ziel, 0–1440 Minuten: ein Leihfahrzeug mit fester Station fährt damit hin und zurück; ohne ihn keins. |

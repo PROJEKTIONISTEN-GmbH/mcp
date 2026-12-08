@@ -47,6 +47,15 @@ where the data ends invents the rest.
   Niedersachsen-Hub. A start abroad is answered `no_region`. Each place names the
   records it comes from, with licence and holder; descriptions, opening hours and
   prices are not part of the answer.
+* **Public charging stations in Germany, not in Austria or Switzerland.**
+  `find_charging_stations` lists the stations of the Bundesnetzagentur's register
+  around a point: operator, address, charging points, the highest power of a plug,
+  the plugs, and opening hours where the register states them. Every station
+  carries the credit „Bundesnetzagentur.de (CC BY 4.0)“, which is shown with it.
+  Whether a point is free right now is not in the register, and neither are prices.
+  The same register lets `connections` park the own car only at a park-and-ride
+  site with a station (`park_and_ride_charging`), and `suggest_tour` suggest only
+  lodgings with one near for a trip by electric car (`electric_car`).
 * **Nothing but mobility.** Weather, tides and tourism content are not here;
   that is [TourismMCP](../tourismmcp/README.md).
 * **No writing.** Every tool queries a timetable and changes nothing.
@@ -67,7 +76,7 @@ Three things the server insists on, and that a good prompt does not fight:
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-14 tools. The full description of each — arguments, limits, what may be quoted from an answer — is in [`tools.md`](tools.md).
+15 tools. The full description of each — arguments, limits, what may be quoted from an answer — is in [`tools.md`](tools.md).
 
 | Tool | Name |
 |---|---|
@@ -80,6 +89,7 @@ Three things the server insists on, and that a good prompt does not fight:
 | Störungen abfragen | `disruptions` |
 | Linienverlauf abfragen | `line_course` |
 | Touren vorschlagen | `suggest_tour` |
+| Ladesäulen finden | `find_charging_stations` |
 | Zeitangabe auflösen | `link_datetime` |
 | Anleitung lesen | `get_usage_guide` |
 | Verbindung anzeigen | `show_connections` |

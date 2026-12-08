@@ -47,6 +47,26 @@ arguments the answer handed it (`ask_again`) — only the section around the pla
 changes. Asked with `connect`, each section also says whether bus and train keep
 its time.
 
+## Where to charge on the way
+
+> Wo kann ich in der Nähe vom Hauptbahnhof Hannover mein E-Auto laden? Ich brauche CCS.
+
+`resolve_location` for the station, then `find_charging_stations` with its
+coordinate and `plugs: 'ccs'` (or `min_power_kw: 50` for fast charging). The
+stations come nearest first, each with operator, address, charging points, the
+highest power of a plug and its plugs. The agent names the credit
+„Bundesnetzagentur.de (CC BY 4.0)“ with them and calls no point free, because the
+register does not say.
+
+> Ich fahre mit dem E-Auto von Immensen bis zu einem P+R-Platz und dann mit der Bahn zum Kröpcke. Wo kann ich beim Parken laden?
+
+`connections` with `mobility_profile: 'park_and_ride'` and
+`park_and_ride_charging: true`: the car is left only at a site with a station
+within 150 m. The drive there names the stations, each with its distance, and
+the highest power of a plug. For a trip over several days by electric car,
+`suggest_tour` takes `electric_car` among the `preferences` and names the
+station nearest each lodging.
+
 ## Where a line runs
 
 > Welche Heide-Shuttle-Linien gibt es, und wo fahren sie entlang?

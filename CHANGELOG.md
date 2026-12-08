@@ -19,6 +19,15 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-12-08 — MobilityMCP 0.21.0
+
+- arguments changed: `connections`, `suggest_tour`, `show_connections`, `show_connections_slim`
+- description changed: `suggest_tour`
+
+## 2026-12-08 — MobilityMCP 0.20.0
+
+- added: `find_charging_stations`
+
 ## 2026-12-06 — MobilityMCP 0.19.1
 
 - arguments changed: `suggest_tour`
