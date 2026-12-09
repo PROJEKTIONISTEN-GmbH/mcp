@@ -55,17 +55,27 @@ its time.
 coordinate and `plugs: 'ccs'` (or `min_power_kw: 50` for fast charging). The
 stations come nearest first, each with operator, address, charging points, the
 highest power of a plug and its plugs. The agent names the credit
-„Bundesnetzagentur.de (CC BY 4.0)“ with them and calls no point free, because the
-register does not say.
+„Bundesnetzagentur.de (CC BY 4.0)“ with them. It calls a point free only where
+the occupancy says so, with the time of the report; where the occupancy is
+unknown, it says that.
+
+> Ist in der Nähe vom TUI-Campus in Hannover gerade eine Ladesäule mit mindestens 150 kW frei?
+
+`find_charging_stations` with the coordinate, `min_power_kw: 150` and
+`available: true`. Power and plug of the free point are then the ones its
+operator reports. The answer names the state („frei, Stand 02:57 Uhr“), the
+power of the free point and its price without a contract, if the operator states
+one.
 
 > Ich fahre mit dem E-Auto von Immensen bis zu einem P+R-Platz und dann mit der Bahn zum Kröpcke. Wo kann ich beim Parken laden?
 
 `connections` with `mobility_profile: 'park_and_ride'` and
 `park_and_ride_charging: true`: the car is left only at a site with a station
 within 150 m. The drive there names the stations, each with its distance, and
-the highest power of a plug. For a trip over several days by electric car,
-`suggest_tour` takes `electric_car` among the `preferences` and names the
-station nearest each lodging.
+the highest power of each plug („Typ 2 bis 22 kW, CCS bis 75 kW“). For a trip
+over several days by electric car, `suggest_tour` takes `electric_car` among the
+`preferences` and names the station nearest each lodging, and the place of each
+day.
 
 ## Where a line runs
 

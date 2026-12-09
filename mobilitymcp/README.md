@@ -52,10 +52,15 @@ where the data ends invents the rest.
   around a point: operator, address, charging points, the highest power of a plug,
   the plugs, and opening hours where the register states them. Every station
   carries the credit „Bundesnetzagentur.de (CC BY 4.0)“, which is shown with it.
-  Whether a point is free right now is not in the register, and neither are prices.
-  The same register lets `connections` park the own car only at a park-and-ride
-  site with a station (`park_and_ride_charging`), and `suggest_tour` suggest only
-  lodgings with one near for a trip by electric car (`electric_car`).
+  Each station also names its occupancy as its operators report it under the AFIR.
+  That is the state with the time it was reported, the power and the price without
+  a contract of each point, and the credit of that source. A point counts as free
+  only with a report not older than ten minutes; otherwise the occupancy is
+  unknown. `available: true` lists only the stations with a free point. The same
+  register lets `connections` park the own car only at a park-and-ride site with a
+  station (`park_and_ride_charging`) and name the power of each plug there. For a
+  trip by electric car, `suggest_tour` suggests only lodgings with one near
+  (`electric_car`).
 * **Nothing but mobility.** Weather, tides and tourism content are not here;
   that is [TourismMCP](../tourismmcp/README.md).
 * **No writing.** Every tool queries a timetable and changes nothing.
