@@ -54,13 +54,18 @@ where the data ends invents the rest.
   carries the credit „Bundesnetzagentur.de (CC BY 4.0)“, which is shown with it.
   Each station also names its occupancy as its operators report it under the AFIR.
   That is the state with the time it was reported, the power and the price without
-  a contract of each point, and the credit of that source. A point counts as free
+  a contract of each point, how the report was matched to the station, and the
+  credit of that source. A point counts as free
   only with a report not older than ten minutes; otherwise the occupancy is
   unknown. `available: true` lists only the stations with a free point. The same
   register lets `connections` park the own car only at a park-and-ride site with a
   station (`park_and_ride_charging`) and name the power of each plug there. For a
   trip by electric car, `suggest_tour` suggests only lodgings with one near
   (`electric_car`).
+* **Turn-by-turn directions only on request.** An answer of `connections` carries
+  no turn-by-turn instructions. Name one journey by its `id` under `turn_by_turn`,
+  and each of its walks, bicycle rides and drives says them. Each sentence comes as
+  the routing writes it, with the metres and seconds to the next.
 * **Nothing but mobility.** Weather, tides and tourism content are not here;
   that is [TourismMCP](../tourismmcp/README.md).
 * **No writing.** Every tool queries a timetable and changes nothing.

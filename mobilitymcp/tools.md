@@ -119,6 +119,7 @@ Plant ÖPNV-Verbindungen von A nach B in Deutschland und ringsum (Österreich, S
 | `submodes_deny` | no | array | Fine submode blacklist, same vocabulary as `submodes_allow`. A journey is dropped if any transit leg matches one. |
 | `taxi_pickup` | no | string | Wo das Taxi die Fahrten trifft: `door` (Default, am Halt) oder `rank` (am Taxistand). |
 | `time` | no | string | ISO 8601; without an offset local time in Berlin (`"2026-11-06T08:30"`). Omit to plan from now. Resolve a spoken time with the time tool rather than computing one. |
+| `turn_by_turn` | no | string | Abbiegehinweise der Wege über die Straße EINER Verbindung: ihre `id` aus einer Antwort (Weg allein `walk`, `bike`, `car`). Nur wenn der Nutzer nach dem Weg selbst fragt; sonst keine. |
 | `verbosity` | no | string | How much of each journey comes back: `"compact"` (default — everything an answer is cited from) or `"full"` (adds the stops in between). A third word is an argument error, not the default. |
 | `via_id` | no | string | Intermediate stop the route must pass through („über X"), as an id in the same form as `origin_id`. The route is then planned A → via → B. |
 | `via_lat` | no | number | Via latitude, for an intermediate address or POI without an id. Goes with `via_lon`. |
@@ -302,6 +303,7 @@ Die ausführliche Anleitung zu den Werkzeugen dieses Katalogs: wofür ein Werkze
 | `submodes_deny` | no | array | Fine submode blacklist, same vocabulary as `submodes_allow`. A journey is dropped if any transit leg matches one. |
 | `taxi_pickup` | no | string | Wo das Taxi die Fahrten trifft: `door` (Default, am Halt) oder `rank` (am Taxistand). |
 | `time` | no | string | ISO 8601; without an offset local time in Berlin (`"2026-11-06T08:30"`). Omit to plan from now. Resolve a spoken time with the time tool rather than computing one. |
+| `turn_by_turn` | no | string | Abbiegehinweise der Wege über die Straße EINER Verbindung: ihre `id` aus einer Antwort (Weg allein `walk`, `bike`, `car`). Nur wenn der Nutzer nach dem Weg selbst fragt; sonst keine. |
 | `verbosity` | no | string | How much of each journey comes back: `"compact"` (default — everything an answer is cited from) or `"full"` (adds the stops in between). A third word is an argument error, not the default. |
 | `via_id` | no | string | Intermediate stop the route must pass through („über X"), as an id in the same form as `origin_id`. The route is then planned A → via → B. |
 | `via_lat` | no | number | Via latitude, for an intermediate address or POI without an id. Goes with `via_lon`. |
@@ -387,6 +389,7 @@ Die ausführliche Anleitung zu den Werkzeugen dieses Katalogs: wofür ein Werkze
 | `submodes_deny` | no | array | Fine submode blacklist, same vocabulary as `submodes_allow`. A journey is dropped if any transit leg matches one. |
 | `taxi_pickup` | no | string | Wo das Taxi die Fahrten trifft: `door` (Default, am Halt) oder `rank` (am Taxistand). |
 | `time` | no | string | ISO 8601; without an offset local time in Berlin (`"2026-11-06T08:30"`). Omit to plan from now. Resolve a spoken time with the time tool rather than computing one. |
+| `turn_by_turn` | no | string | Abbiegehinweise der Wege über die Straße EINER Verbindung: ihre `id` aus einer Antwort (Weg allein `walk`, `bike`, `car`). Nur wenn der Nutzer nach dem Weg selbst fragt; sonst keine. |
 | `verbosity` | no | string | How much of each journey comes back: `"compact"` (default — everything an answer is cited from) or `"full"` (adds the stops in between). A third word is an argument error, not the default. |
 | `via_id` | no | string | Intermediate stop the route must pass through („über X"), as an id in the same form as `origin_id`. The route is then planned A → via → B. |
 | `via_lat` | no | number | Via latitude, for an intermediate address or POI without an id. Goes with `via_lon`. |
