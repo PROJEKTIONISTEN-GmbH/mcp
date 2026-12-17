@@ -19,6 +19,15 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-12-17 — MobilityMCP 0.24.1
+
+- arguments changed: `connections`, `show_connections`, `show_connections_slim`
+- description changed: `resolve_location`, `connections`, `show_connections`, `show_connections_slim`
+
+## 2026-12-17 — TourismMCP 0.4.6
+
+- description changed: `resolve_location`
+
 ## 2026-12-11 — MobilityMCP 0.24.0
 
 - arguments changed: `connections`, `show_connections`, `show_connections_slim`
