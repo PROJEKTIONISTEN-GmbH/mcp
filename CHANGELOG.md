@@ -7,8 +7,9 @@ change it was:
 - **major** — a tool was removed or renamed, an argument was removed, an argument
   changed its type, or an argument became mandatory. A call that worked yesterday
   can stop working.
-- **minor** — a tool or an optional argument was added, or an argument is no
-  longer mandatory. Nothing that worked stops.
+- **minor** — a tool or an optional argument was added, an argument is no
+  longer mandatory, or an argument's type is now stated where the schema left it
+  open. Nothing that worked stops.
 - **patch** — only the wording changed.
 
 The entries are generated from what the servers answer to `tools/list` and from
@@ -18,6 +19,20 @@ tool takes and returns in detail is in the `tools.md` beside it.
 The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
+
+## 2026-12-19 — MobilityMCP 0.26.0
+
+- arguments changed: `search_place`, `disruptions`, `link_datetime`
+- description changed: `search_place`, `disruptions`, `link_datetime`
+
+## 2026-12-19 — TourismMCP 0.5.0
+
+- arguments changed: `search_place`, `search_tourism`, `link_datetime`
+- description changed: `search_place`, `search_tourism`, `link_datetime`
+
+## 2026-12-18 — MobilityMCP 0.25.0
+
+- arguments changed: `suggest_tour`
 
 ## 2026-12-17 — TourismMCP 0.4.7
 
