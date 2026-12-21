@@ -20,6 +20,15 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-12-20 — MobilityMCP 0.27.0
+
+- arguments changed: `line_course`
+- description changed: `resolve_location`, `line_course`
+
+## 2026-12-20 — TourismMCP 0.5.3
+
+- description changed: `resolve_location`
+
 ## 2026-12-19 — MobilityMCP 0.26.1
 
 - arguments changed: `resolve_location`
