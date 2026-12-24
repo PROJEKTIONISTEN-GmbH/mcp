@@ -77,6 +77,26 @@ over several days by electric car, `suggest_tour` takes `electric_car` among the
 `preferences` and names the station nearest each lodging, and the place of each
 day.
 
+## How far you get
+
+> Wie weit komme ich vom Hauptbahnhof Hannover mit Bus und Bahn in 30 Minuten?
+
+`resolve_location` for the station, then `find_reachable_stops` with its
+coordinate and `minutes: 30`. The answer says how many stops are in reach, names
+the soonest with their arrival and the farthest in each direction with its
+distance as the crow flies: „nach Osten bis Anderten-Misburg“. A stop it does not
+name is not out of reach for that; `connections` answers for a particular one.
+
+## A round trip of a certain length
+
+> Ich möchte ab dem Celler Schloss einen Rundweg von etwa 3 km gehen.
+
+`resolve_location` for the start, then `find_round_trips` with its coordinate and
+`length_km: 3` — or `minutes: 45` where you name a time instead. Up to three
+round trips come back, each with its real length and duration, the time you are
+back and the direction it sets out in. If none of them suits you, `seed: 1` gives
+others. In a host that draws, `show_round_trips` puts them on a map.
+
 ## Where a line runs
 
 > Welche Heide-Shuttle-Linien gibt es, und wo fahren sie entlang?

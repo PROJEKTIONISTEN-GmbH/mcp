@@ -2,7 +2,7 @@
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 15 tools.
+Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 18 tools.
 
 Every description below is the one the server sends; it is what your agent reads before it picks a tool. The tool descriptions are German, because the data they answer with is.
 
@@ -237,6 +237,43 @@ Tourenvorschlag überall in Deutschland, nicht in Österreich und der Schweiz: b
 | `plugs` | no | string | Stecker, mehrere mit Komma in EINEM String, einer genügt: `"type2Socket"`, `"type2Cable"`, `"ccs"`, `"chademo"`, `"mcs"`, `"teslaType2"`, `"type1Socket"`, `"schuko"`, `"cee3"`, `"cee5"`; eine Liste derselben Wörter wird als dieser String gelesen. |
 | `radius_m` | no | number | Umkreis in Metern, mehr als 0; Vorgabe 1000, höchstens 10 000. |
 
+## Erreichbare Haltestellen finden — `find_reachable_stops`
+
+*read-only · not destructive · answers from live outside data*
+
+Wie weit komme ich von hier? Die Haltestellen, die man von einem Punkt in Deutschland, nicht in Österreich und der Schweiz, in einer Zeit erreicht — „wie weit komme ich in 30 Minuten?", „welche Orte erreiche ich mit der Bahn in einer Stunde?". Ein Name geht vorher in die Ortsauflösung; eine Verbindung zu einem bestimmten Ziel ist eine andere Frage. **Pflicht**: `latitude`, `longitude`. **Optional**: `minutes` (Vorgabe 30; bis 90, mit `walk`, `bike`, `car` bis 60), `mode` (`transit` Bus und Bahn, Vorgabe; `walk`, `bike`, `car`), `time` (aus `link_datetime`, ohne: jetzt), `limit` (Vorgabe 10), `format`. **Die Antwort**: `stopsTotal` (so viele sind erreichbar), `reachedStops` (die am schnellsten erreichten, mit `minutes` und `arrival`) und, wo das nicht alle sind, `farthest`: je Himmelsrichtung die fernste, mit Ort und Luftlinie (`distanceKm`). **Anleitung**: `get_usage_guide` mit `tool='find_reachable_stops'`. **Anti-Fab**: nur zurückgegebene Haltestellen, Orte und Zeiten nennen; was fehlt, ist deshalb nicht unerreichbar.
+
+| Argument | Required | Type | Description |
+|---|---|---|---|
+| `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
+| `latitude` | yes | number | Breite des Startpunkts (WGS 84), aus einer Ortsauflösung. |
+| `limit` | no | integer | Wie viele der am schnellsten erreichten Haltestellen einzeln kommen, mindestens 1; Vorgabe 10, Werte über 50 werden als 50 bedient. |
+| `longitude` | yes | number | Länge des Startpunkts (WGS 84). |
+| `minutes` | no | integer | Wie viele Minuten: 1 bis 90 mit `transit`, 1 bis 60 mit `walk`, `bike` und `car`; Vorgabe 30. |
+| `mode` | no | string | `transit` (Bus und Bahn samt Fußwegen, Vorgabe), `walk`, `bike` (das eigene Rad) oder `car` (das eigene Auto). |
+| `time` | no | string | Aufbruch, ISO 8601 aus `link_datetime` (ohne Versatz: Berlin). Weglassen: jetzt. |
+
+## Rundwege finden — `find_round_trips`
+
+*read-only · not destructive · answers from live outside data*
+
+Rundwege mit Wunschlänge: bis zu drei Wege von einem Punkt in Deutschland, Österreich oder der Schweiz zurück zu ihm, zu Fuß oder mit dem Rad — „ein Rundweg mit 8 km", „eine Radrunde von zwei Stunden". Ein Name geht vorher in die Ortsauflösung. **Pflicht**: `latitude`, `longitude` und EINES von `length_km` (1–40 zu Fuß, 1–120 mit dem Rad) und `minutes`. **Optional**: `mode` (`walk`, Vorgabe; `bike`), `heading` (Richtung in Grad, 0 Norden), `prefer_flat`, `quiet`, `seed` (andere Vorschläge), `time` (aus `link_datetime`), `render_payload`, `format`. **Die Antwort**: je Rundweg `lengthInMeters`, `durationInSeconds`, `departure`, `arrival`, `direction` (wohin es losgeht), `deviationPercent` (wie weit neben dem Wunsch), `doubledInMeters` (doppelt gegangen). **Anleitung**: `get_usage_guide` mit `tool='find_round_trips'`. **Anti-Fab**: Länge und Dauer wie zurückgegeben nennen, nicht den Wunsch; Orte, Aussicht und Höhenmeter am Weg sagt die Antwort nicht.
+
+| Argument | Required | Type | Description |
+|---|---|---|---|
+| `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
+| `heading` | no | number | In welche Richtung es losgehen soll, in Grad: 0 Norden, 90 Osten, 180 Süden, 270 Westen (0 bis 360). |
+| `latitude` | yes | number | Breite des Startpunkts (WGS 84), aus einer Ortsauflösung. |
+| `length_km` | no | number | Wunschlänge in Kilometern: 1 bis 40 zu Fuß, 1 bis 120 mit dem Rad. Pflicht ist sie oder `minutes`, nie beide. |
+| `longitude` | yes | number | Länge des Startpunkts (WGS 84). |
+| `minutes` | no | integer | Statt der Länge die Dauer in Minuten: 15 bis 480 zu Fuß, 15 bis 360 mit dem Rad. |
+| `mode` | no | string | `walk` (zu Fuß, Vorgabe) oder `bike` (mit dem Rad). |
+| `prefer_flat` | no | boolean | `true`: meidet Steigungen. |
+| `quiet` | no | boolean | `true`: meidet Hauptstraßen ohne Gehweg bzw. Radweg, so weit es geht. |
+| `render_payload` | no | boolean | `true` hängt jeden Rundweg mit seinem Weg auf der Karte an, an den Nutzer adressiert statt an das Modell. |
+| `seed` | no | integer | Für andere Vorschläge an derselben Stelle: eine andere ganze Zahl ab 0. |
+| `time` | no | string | Aufbruch, ISO 8601 aus `link_datetime` (ohne Versatz: Berlin). Weglassen: jetzt. |
+
 ## Zeitangabe auflösen — `link_datetime`
 
 *read-only · not destructive · answers from live outside data*
@@ -412,5 +449,25 @@ Die ausführliche Anleitung zu den Werkzeugen dieses Katalogs: wofür ein Werkze
 | `via_type` | no | string | What `via_id` is. Same values as `origin_type`. |
 | `vias` | no | array | Zwischenhalte in Reiserichtung, höchstens 4, statt `via_id`/`via_lat`/`via_lon`: je `id`+`type` wie ein Endpunkt (`lat`+`lon` nur ohne Id), dazu `kind`, `stay_minutes`. |
 | `walk_speed` | no | number | Walking speed of the foot legs in metres/second, between 0.3 and 3 m/s — outside that it is an argument error. Default ≈1.33, slow ≈0.7, brisk ≈2.0. Overrides the walk speed of `accessibility_profile`. |
+
+## Rundwege anzeigen — `show_round_trips`
+
+*read-only · not destructive · answers from live outside data*
+
+**Der Vordereingang für jede Rundweg-Frage eines Menschen**: sucht wie `find_round_trips` und liefert die Rundwege zusätzlich als Ansicht aus, die ein Wirt mit Ansichten dem Nutzer zeigt — je Rundweg eine Karte mit Länge, Dauer und Zeiten, der gewählte auf der Landkarte. **Beantwortest du einem Menschen eine Rundweg-Frage, ruf dies statt `find_round_trips`**, das für Ergebnisse ist, die du weiterverarbeitest. **Pflicht**, wie dort: `latitude`, `longitude` und EINES von `length_km` und `minutes`; `render_payload` entfällt. Der Antwort-Text ist der von `find_round_trips`; die Rohdaten daneben tragen nur die Felder, die die Ansicht zeichnet, die Linien davon im `_meta`. **Anleitung**: `get_usage_guide` mit `tool='find_round_trips'`. **Anti-Fab**: Längen und Zeiten ausschließlich aus dem Output dieses Aufrufs.
+
+| Argument | Required | Type | Description |
+|---|---|---|---|
+| `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
+| `heading` | no | number | In welche Richtung es losgehen soll, in Grad: 0 Norden, 90 Osten, 180 Süden, 270 Westen (0 bis 360). |
+| `latitude` | yes | number | Breite des Startpunkts (WGS 84), aus einer Ortsauflösung. |
+| `length_km` | no | number | Wunschlänge in Kilometern: 1 bis 40 zu Fuß, 1 bis 120 mit dem Rad. Pflicht ist sie oder `minutes`, nie beide. |
+| `longitude` | yes | number | Länge des Startpunkts (WGS 84). |
+| `minutes` | no | integer | Statt der Länge die Dauer in Minuten: 15 bis 480 zu Fuß, 15 bis 360 mit dem Rad. |
+| `mode` | no | string | `walk` (zu Fuß, Vorgabe) oder `bike` (mit dem Rad). |
+| `prefer_flat` | no | boolean | `true`: meidet Steigungen. |
+| `quiet` | no | boolean | `true`: meidet Hauptstraßen ohne Gehweg bzw. Radweg, so weit es geht. |
+| `seed` | no | integer | Für andere Vorschläge an derselben Stelle: eine andere ganze Zahl ab 0. |
+| `time` | no | string | Aufbruch, ISO 8601 aus `link_datetime` (ohne Versatz: Berlin). Weglassen: jetzt. |
 
 <!-- tools:end -->

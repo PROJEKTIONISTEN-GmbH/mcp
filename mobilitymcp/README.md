@@ -61,7 +61,18 @@ where the data ends invents the rest.
   register lets `connections` park the own car only at a park-and-ride site with a
   station (`park_and_ride_charging`) and name the power of each plug there. For a
   trip by electric car, `suggest_tour` suggests only lodgings with one near
-  (`electric_car`).
+  (`electric_car`). Where an answer names the occupancy at a site or a lodging,
+  it names it with the time of the report and as no promise for the arrival.
+* **How far one gets, in Germany — not in Austria or Switzerland.**
+  `find_reachable_stops` names the stops reached from a point: how many there are,
+  the soonest, and the farthest in each direction. On foot, by bicycle or by car
+  it takes up to 60 minutes, by bus and train up to 90. It answers with stops and
+  places, not with an area to draw. Whether one particular place is in reach,
+  `connections` says.
+* **Round trips of a wished length, in Germany, Austria and Switzerland.**
+  `find_round_trips` names up to three ways from a point back to it, on foot (up
+  to 40 km) or by bicycle (up to 120 km), by length or by duration. The length it
+  names is the one of the way, not the one wished for. It names no metres of climb.
 * **Turn-by-turn directions only on request.** An answer of `connections` carries
   no turn-by-turn instructions. Name one journey by its `id` under `turn_by_turn`,
   and each of its walks, bicycle rides and drives says them. Each sentence comes as
@@ -86,7 +97,7 @@ Three things the server insists on, and that a good prompt does not fight:
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-15 tools. The full description of each — arguments, limits, what may be quoted from an answer — is in [`tools.md`](tools.md).
+18 tools. The full description of each — arguments, limits, what may be quoted from an answer — is in [`tools.md`](tools.md).
 
 | Tool | Name |
 |---|---|
@@ -100,15 +111,18 @@ Three things the server insists on, and that a good prompt does not fight:
 | Linienverlauf abfragen | `line_course` |
 | Touren vorschlagen | `suggest_tour` |
 | Ladesäulen finden | `find_charging_stations` |
+| Erreichbare Haltestellen finden | `find_reachable_stops` |
+| Rundwege finden | `find_round_trips` |
 | Zeitangabe auflösen | `link_datetime` |
 | Anleitung lesen | `get_usage_guide` |
 | Verbindung anzeigen | `show_connections` |
 | Abfahrtstafel anzeigen | `show_departures` |
 | Verbindung schlank anzeigen | `show_connections_slim` |
+| Rundwege anzeigen | `show_round_trips` |
 
 <!-- tools:end -->
 
-Three of them — the ones whose name begins with `show_` — answer the same data
+Four of them — the ones whose name begins with `show_` — answer the same data
 *and* an application view beside it, for a host that draws rather than prints.
 A host that does not draw ignores the view and reads the data.
 

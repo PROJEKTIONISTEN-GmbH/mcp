@@ -20,6 +20,10 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-12-24 — MobilityMCP 0.28.0
+
+- added: `find_reachable_stops`, `find_round_trips`, `show_round_trips`
+
 ## 2026-12-20 — MobilityMCP 0.27.0
 
 - arguments changed: `line_course`
