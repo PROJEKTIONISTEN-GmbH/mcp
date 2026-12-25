@@ -93,9 +93,24 @@ name is not out of reach for that; `connections` answers for a particular one.
 
 `resolve_location` for the start, then `find_round_trips` with its coordinate and
 `length_km: 3` — or `minutes: 45` where you name a time instead. Up to three
-round trips come back, each with its real length and duration, the time you are
-back and the direction it sets out in. If none of them suits you, `seed: 1` gives
-others. In a host that draws, `show_round_trips` puts them on a map.
+round trips come back, each with its real length and duration, the direction it
+leads in and up to two streets only that one takes: „nach Süden über Fundumstraße
+und Mühlenstraße“. When you are back it says only where you name a time to set out.
+If none of them suits you, `seed: 1` gives others. In a host that draws,
+`show_round_trips` puts them on a map.
+
+## Several places in the best order
+
+> Ich will heute zu Fuß zum Schloss, zum Bomann-Museum und in den Französischen
+> Garten in Celle, ab Bahnhof und wieder zurück. In welcher Reihenfolge am besten?
+
+`resolve_location` for each place, `link_datetime` for the start, then `day_tour`
+with the station first in `places`, `round_trip: true` and `best_order: 'walk'`.
+The answer names the order, the walk between each two places and when you are at
+each. Name how long you want to stay (`stay_min`) or when a place has to be
+reached (`arrive_before`), and the order keeps to it; where none can, the answer
+says so. Without `best_order` the places stay in your order, and each way may be
+one by bus or train.
 
 ## Where a line runs
 

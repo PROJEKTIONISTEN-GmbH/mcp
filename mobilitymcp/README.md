@@ -72,7 +72,15 @@ where the data ends invents the rest.
 * **Round trips of a wished length, in Germany, Austria and Switzerland.**
   `find_round_trips` names up to three ways from a point back to it, on foot (up
   to 40 km) or by bicycle (up to 120 km), by length or by duration. The length it
-  names is the one of the way, not the one wished for. It names no metres of climb.
+  names is the one of the way, not the one wished for. It tells trips of one length
+  apart by the direction each leads in and by the streets only that one takes. It names
+  no metres of climb.
+* **Several places as one day tour, in the best order on request.** `day_tour` joins
+  2 to 20 places the user names, with their stays and time windows, into one plan with
+  one journey between each two. With `best_order` it finds the order that ends
+  earliest, on foot, by bicycle or by car; it does not order by bus and train. The
+  first place stays the first, and the last stays the last unless the tour returns to
+  the start. It suggests no places; `suggest_tour` does.
 * **Turn-by-turn directions only on request.** An answer of `connections` carries
   no turn-by-turn instructions. Name one journey by its `id` under `turn_by_turn`,
   and each of its walks, bicycle rides and drives says them. Each sentence comes as
@@ -97,7 +105,7 @@ Three things the server insists on, and that a good prompt does not fight:
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-18 tools. The full description of each — arguments, limits, what may be quoted from an answer — is in [`tools.md`](tools.md).
+19 tools. The full description of each — arguments, limits, what may be quoted from an answer — is in [`tools.md`](tools.md).
 
 | Tool | Name |
 |---|---|
@@ -113,6 +121,7 @@ Three things the server insists on, and that a good prompt does not fight:
 | Ladesäulen finden | `find_charging_stations` |
 | Erreichbare Haltestellen finden | `find_reachable_stops` |
 | Rundwege finden | `find_round_trips` |
+| Tagesroute planen | `day_tour` |
 | Zeitangabe auflösen | `link_datetime` |
 | Anleitung lesen | `get_usage_guide` |
 | Verbindung anzeigen | `show_connections` |

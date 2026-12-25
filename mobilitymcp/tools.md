@@ -2,7 +2,7 @@
 
 <!-- tools:begin (generated from the server's tools/list) -->
 
-Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 18 tools.
+Generated from the `tools/list` of `https://ai.projektionisten.eu/mmcp` — 19 tools.
 
 Every description below is the one the server sends; it is what your agent reads before it picks a tool. The tool descriptions are German, because the data they answer with is.
 
@@ -273,6 +273,28 @@ Rundwege mit Wunschlänge: bis zu drei Wege von einem Punkt in Deutschland, Öst
 | `render_payload` | no | boolean | `true` hängt jeden Rundweg mit seinem Weg auf der Karte an, an den Nutzer adressiert statt an das Modell. |
 | `seed` | no | integer | Für andere Vorschläge an derselben Stelle: eine andere ganze Zahl ab 0. |
 | `time` | no | string | Aufbruch, ISO 8601 aus `link_datetime` (ohne Versatz: Berlin). Weglassen: jetzt. |
+
+## Tagesroute planen — `day_tour`
+
+*read-only · not destructive · answers from live outside data*
+
+Tagesroute: mehrere Orte mit Aufenthalt zu EINER Tour verbunden — „erst ins Museum, zwei Stunden, dann an den See" —, auf Wunsch geordnet: „in welcher Reihenfolge am besten?" (`best_order`). Statt vieler `connections`; schlägt keine Orte vor. **Pflicht**: `places` — 2 bis 20 in der Reihenfolge der Tour, je `id`/`type` aus der Ortsauflösung oder `lat`/`lon`, dazu `stay_min` und Zeitfenster. **Optional**: `best_order` ordnet die Orte zwischen erstem und letztem (`walk`, `bike`, `car`); `ways` (je Abschnitt `only` oder `prefer`), `start` oder `end`, `round_trip`, `objective`; `shade` nur auf Wunsch, ohne Vorhersage mit `shade_air_temperature` + `shade_cloud_cover` (Simulation), mit `prefer` nennt ein Fußweg `cool_places` (Trinkwasser), Quellen in `attribution`; `render_payload`, `format`. **Antwort**: je Ort Ankunft und Abfahrt, je Abschnitt eine Verbindung, `notes` (was nicht hält), `bestOrder`. **Anleitung**: `get_usage_guide` mit `tool='day_tour'`. **Anti-Fab**: Orte nur aus der Ortsauflösung, Zeiten nur aus `link_datetime`, Öffnungszeiten nur aus einer Quelle; jede `note` sagen.
+
+| Argument | Required | Type | Description |
+|---|---|---|---|
+| `best_order` | no | string | Nur auf Wunsch („in welcher Reihenfolge am besten?“): ordnet die Orte zwischen dem ersten und dem letzten (mit `round_trip` alle nach dem ersten; 1 bis 18) so, dass die Tour am frühesten endet, zu Fuß `walk`, mit dem Rad `bike` oder mit dem Auto `car`. Nicht neben `ways`, `end`, `objective`, `shade`. |
+| `end` | no | string | Statt `start`: spätestens am letzten Ort (mit `round_trip` zurück am ersten), ISO 8601 aus `link_datetime` (ohne Versatz: Berlin); die Tour wird von hinten geplant. |
+| `format` | no | string | Answer serialisation: `"toon"` (default) or `"json"` — the detail is in `get_usage_guide`. **An agent leaves this out.** |
+| `objective` | no | string | Was gewählt wird, wo ein Aufenthalt eine Spanne lässt: `shortest_tour` (Default), `longest_stays` oder `least_travel`. |
+| `places` | yes | array | Die Orte der Tour in ihrer Reihenfolge, 2 bis 20, jeder vorher über die Ortsauflösung bestimmt. |
+| `render_payload` | no | boolean | `true` hängt die ganze Antwort der Auskunft an, an den Nutzer adressiert statt an das Modell: jede Verbindung mit ihren Koordinaten und ihrem Weg auf der Karte. |
+| `round_trip` | no | boolean | `true`: zurück vom letzten zum ersten Ort. |
+| `shade` | no | string | Wie `shade` von `connections`, für jeden Abschnitt: `prefer`, `avoid` oder `off` (Vorgabe). |
+| `shade_air_temperature` | no | number | Wie bei `connections`: Lufttemperatur in °C der Simulation für `shade`, −30 bis 50; nur mit `shade_cloud_cover` oder `shade_cloud_cover_percent`. |
+| `shade_cloud_cover` | no | integer | Wie bei `connections`: Bewölkung der Simulation in Achteln, 0 bis 8, zu `shade_air_temperature`. |
+| `shade_cloud_cover_percent` | no | number | Statt `shade_cloud_cover`: die Bewölkung der Simulation in Prozent, 0 bis 100. |
+| `start` | no | string | Frühester Aufbruch am ersten Ort, ISO 8601 aus `link_datetime` (ohne Versatz: Berlin). Ohne `start` und `end`: jetzt. |
+| `ways` | no | array | Je Abschnitt (Ort i → Ort i+1; mit `round_trip` der letzte zurück zum ersten), wie gefahren wird. Weniger Einträge als Abschnitte lassen den Rest frei; `{}` sagt nichts. |
 
 ## Zeitangabe auflösen — `link_datetime`
 
