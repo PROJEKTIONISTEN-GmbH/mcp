@@ -20,6 +20,15 @@ The first entry records a change made before this file existed, and therefore
 carries the version the two servers were already published under. From the next
 entry on, the number moves with the rule above.
 
+## 2026-12-25 — TourismMCP 0.5.5
+
+- description changed: `search_tourism`, `get_tourism_details`
+
+## 2026-12-25 — TourismMCP 0.5.4
+
+- arguments changed: `search_tourism`
+- description changed: `search_tourism`
+
 ## 2026-12-24 — MobilityMCP 0.29.0
 
 - added: `day_tour`
